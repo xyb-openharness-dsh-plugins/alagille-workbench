@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/alagille-workbench",
+  "slug": "alagille-workbench",
+  "coreFlow": [
+    "看板看今天要记的事与下次复查",
+    "记录一次瘙痒/生长/用药情况",
+    "复诊前生成整理页"
+  ],
+  "businessWidth": 0.65,
+  "title": "阿拉杰里综合征（ALGS）患者与家属工作台",
+  "targetUsers": "患儿家长（代记主体）",
+  "scenario": "记录瘙痒与黄疸程度、生长发育、用药与共病筛查进度，复诊前一页整理",
+  "layoutMode": "business-first",
+  "packageName": "@xyb-community/alagille-workbench",
+  "description": "阿拉杰里综合征（ALGS）患者与家属的本机优先工作台：胆汁淤积与瘙痒/黄疸记录、生长与营养随访、心脏与脊柱/肾脏共病筛查、门脉高压随访与就诊准备",
+  "completion": "复诊时能说清瘙痒与黄疸变化、生长曲线与共病筛查进度"
+}
