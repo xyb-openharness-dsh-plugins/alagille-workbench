@@ -1,11 +1,19 @@
-# 阿拉杰里综合征（ALGS）患者与家属工作台
+# 小杰宝 AlagillePal · 阿拉杰里综合征（ALGS）家长代记工作台
 
-阿拉杰里综合征（ALGS）患者与家属的本机优先工作台：胆汁淤积与瘙痒/黄疸记录、生长与营养随访、心脏与脊柱/肾脏共病筛查、门脉高压随访与就诊准备
+> 罕见病 R3 #05 · Issue #136 续建 ｜ `API_PREFIX = 'alagille'` ｜ `PLUGIN_ID = 'alagille-main'` ｜ `DB_FILE = 'alagille_workbench.sqlite'`
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+面向阿拉杰里综合征（Alagille syndrome，ALGS；`JAG1` / `NOTCH2` 相关）患儿家长的本机优先个人健康工作台。坚持**家长代记视角**与**只记录事实、不替代医生判断**的三层信息边界，覆盖：
+- **JAG1 / NOTCH2 基因档案**：原样抄录基因检测报告位点、遗传方式与亲代验证状态；
+- **胆汁淤积与瘙痒两列并置**：家长可观察的 **ItchRO(Obs)** 瘙痒评分/抓挠时长/皮肤黄瘤负荷，与生化化验 **sBA（血清总胆汁酸）/ TBIL / DBIL / GGT** 并列呈现，不做因果推断；
+- **IBAT 抑制剂服药与腹泻耐受**：照处方抄录氯马昔巴特（Maralixibat）/ 奥德昔巴特（Odevixibat）服药记录及大便次数/Bristol 性状胃肠道耐受；
+- **多系统共病独立随访轨道**：心脏（外周肺动脉狭窄流速随访）、脊柱（蝴蝶椎与 Cobb 角）、肾脏、眼科（后胚胎环）与门脉高压各自独立追踪，不设综合严重度总评；
+- **脂溶性维生素 A/D/E/K 与生长发育 Z-score**：按卧位身长/站位身高拆组，追踪热量强化、MCT 替换及身高/体重年龄别 Z-score。
 
-原型 v0.1 已交付（**G2 未签**）：双击 `prototypes/v0.1/index.html` 即可打开（file:// 下无 import、无 fetch、无外链）。
-一句话：看板 + 5 个页签（①瘙痒与黄疸 ②生长与营养 ③共病筛查 ④用药与复诊准备 ⑤疾病概要），两套虚构合成档案可切换。
+## 原型与生产架构
+
+- **HTML 交互原型（G1/G2 遗产保留）**：双击 `prototypes/v0.1/index.html` 即可打开（`file://` 下无 `import`、无 `fetch`、无外链），包含看板 + 5 个核心页签及三套主题。
+- **生产工作台规格（M3–M7）**：见 [开发规划 DEV-PLAN.md](docs/DEV-PLAN.md)、[需求 BRIEF.md](docs/BRIEF.md)、[规格 SPEC.md](docs/SPEC.md) 与 [数据契约 SCHEMA.md](docs/SCHEMA.md)；先读 [AGENTS.md](AGENTS.md)。
+- **核心数据规模**：25 张 SQLite 表（0 主观判断列）、9 大指标分组共 24 项指标（含 `ITCHRO_CAREGIVER_GRADE`、`XANTHOMA_BURDEN_GRADE`、`FAT_SOLUBLE_VITAMIN_GRADE` 3 项离散散点 `chartMode: 'dots'`），内置双患儿家长代记 Demo 画像：**林小杰**（3 岁 4 个月 · JAG1 · 氯马昔巴特）与 **苏小诺**（7 岁 8 个月 · NOTCH2 · 奥德昔巴特长期随访）。
 
 ## 疾病概要
 

@@ -1,3 +1,5 @@
 - insert:
-    - id: alagille-workbench-main
+    - id: alagille-main
       name: "@xyb-community/alagille-workbench"
+      config:
+        root: !!js dshHomePath('alagille')
